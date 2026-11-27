@@ -1,0 +1,27 @@
+
+package com.mycompany.aiskillgapanalyzerweb.service;
+
+import com.mycompany.aiskillgapanalyzerweb.dao.StudentDAO;
+import com.mycompany.aiskillgapanalyzerweb.model.Student;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class StudentService {
+
+    @Autowired
+    private StudentDAO studentDAO;
+
+    public Student loginStudent(String email, String passwordHash) {
+        return studentDAO.loginStudent(email, passwordHash);
+    }
+
+    public boolean registerStudent(Student student) {
+        return studentDAO.saveStudent(student);
+    }
+
+    public String getWelcomeMessage(String studentName) {
+        return "Welcome " + studentName
+                + "! Welcome to AI Skill Gap Analyzer.";
+    }
+}
