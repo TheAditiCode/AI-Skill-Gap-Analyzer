@@ -11,7 +11,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Dashboard | AI Skill Gap Analyzer</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,12 +101,12 @@
             color: #c7cfea;
             font-size: 13px;
             font-weight: 500;
-            transition: 0.25s;
+            transition: .25s;
         }
 
         .nav-links a:hover,
         .nav-links a.active {
-            background: rgba(255,255,255,0.13);
+            background: rgba(255,255,255,.13);
             color: white;
         }
 
@@ -123,7 +122,7 @@
 
         .sidebar-bottom a {
             display: block;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,.1);
             color: #ffc6ce;
             padding: 13px;
             border-radius: 10px;
@@ -132,21 +131,27 @@
             font-weight: 600;
         }
 
-        /* MAIN CONTENT */
+        .sidebar-bottom a:hover {
+            background: rgba(255,255,255,.18);
+        }
+
+        /* MAIN */
 
         .main {
             margin-left: 255px;
             width: calc(100% - 255px);
+            min-width: 0;
         }
 
         .topbar {
-            height: 75px;
+            min-height: 75px;
             background: white;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 40px;
+            padding: 15px 40px;
+            gap: 15px;
         }
 
         .topbar-title {
@@ -157,28 +162,29 @@
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 13px;
             color: var(--muted);
             font-size: 13px;
         }
 
         .avatar {
-            width: 39px;
-            height: 39px;
-            border-radius: 12px;
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
             background: linear-gradient(135deg, #6257ee, #9a70ee);
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 700;
+            text-transform: uppercase;
         }
 
         .content {
-            max-width: 1250px;
+            max-width: 1350px;
             margin: auto;
-            padding: 38px 40px;
+            padding: 35px 40px;
         }
 
         /* WELCOME */
@@ -189,7 +195,7 @@
             align-items: center;
             gap: 20px;
             flex-wrap: wrap;
-            margin-bottom: 30px;
+            margin-bottom: 27px;
         }
 
         .welcome h1 {
@@ -202,7 +208,7 @@
         .welcome p {
             color: var(--muted);
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .welcome-tag {
@@ -214,7 +220,7 @@
             font-weight: 600;
         }
 
-        /* PROFILE SUMMARY */
+        /* PROFILE BANNER */
 
         .profile-banner {
             background: linear-gradient(110deg, #5146e5, #7770f3);
@@ -225,19 +231,21 @@
             justify-content: space-between;
             align-items: center;
             gap: 20px;
-            margin-bottom: 32px;
-            box-shadow: 0 10px 28px rgba(81,70,229,0.16);
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 28px rgba(81,70,229,.16);
         }
 
         .profile-banner h2 {
             font-size: 18px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .profile-banner p {
             font-size: 13px;
             color: #e1e0ff;
             margin-top: 7px;
+            overflow-wrap: anywhere;
         }
 
         .profile-banner a {
@@ -248,15 +256,26 @@
             font-size: 12px;
             font-weight: 700;
             white-space: nowrap;
+            transition: .2s;
         }
 
-        /* SECTION HEADING */
+        .profile-banner a:hover {
+            background: #eeedff;
+            transform: translateY(-2px);
+        }
+
+        /* SECTION */
+
+        .section {
+            margin-bottom: 32px;
+        }
 
         .section-heading {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 19px;
+            margin-bottom: 18px;
+            gap: 12px;
         }
 
         .section-heading h2 {
@@ -268,6 +287,52 @@
             color: var(--muted);
             font-size: 12px;
             margin-top: 5px;
+            line-height: 1.6;
+        }
+
+        /* OVERVIEW CARDS */
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .overview-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 21px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 0;
+        }
+
+        .overview-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .purple { background: #efedff; }
+        .blue { background: #e9f2ff; }
+        .pink { background: #fff0f3; }
+
+        .overview-card h3 {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .overview-card p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.5;
         }
 
         /* FEATURE CARDS */
@@ -282,17 +347,17 @@
             background: white;
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 25px;
+            padding: 24px;
             min-height: 225px;
             display: flex;
             flex-direction: column;
-            transition: 0.25s;
-            box-shadow: 0 4px 18px rgba(30,45,90,0.035);
+            transition: .25s;
+            box-shadow: 0 4px 18px rgba(30,45,90,.035);
         }
 
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(30,45,90,0.09);
+            box-shadow: 0 12px 30px rgba(30,45,90,.09);
         }
 
         .card-icon {
@@ -303,19 +368,7 @@
             justify-content: center;
             border-radius: 13px;
             font-size: 22px;
-            margin-bottom: 20px;
-        }
-
-        .purple {
-            background: #efedff;
-        }
-
-        .blue {
-            background: #e9f2ff;
-        }
-
-        .pink {
-            background: #fff0f3;
+            margin-bottom: 19px;
         }
 
         .card h3 {
@@ -343,73 +396,243 @@
             border-radius: 8px;
             font-size: 12px;
             font-weight: 600;
-            transition: 0.2s;
+            transition: .2s;
         }
 
         .card a:hover {
             background: var(--primary-dark);
         }
 
-        /* FOOTER */
+        /* CAREER EXPLORATION */
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .career-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            transition: .25s;
+        }
+
+        .career-card:hover {
+            transform: translateY(-4px);
+            border-color: #c7c2ff;
+            box-shadow: 0 9px 25px rgba(30,45,90,.07);
+        }
+
+        .career-emoji {
+            font-size: 27px;
+            margin-bottom: 14px;
+        }
+
+        .career-card h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .career-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 61px;
+        }
+
+        .career-card a {
+            display: inline-block;
+            margin-top: 14px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .career-card a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* GETTING STARTED */
+
+        .steps-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .step:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #eeedff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .step h3 {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .step p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* BOTTOM HELP CARD */
+
+        .help-card {
+            background: linear-gradient(110deg, #172554, #35458d);
+            border-radius: 16px;
+            color: white;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .help-card h2 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .help-card p {
+            color: #cbd5e1;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .help-card a {
+            background: white;
+            color: #3156c9;
+            padding: 12px 17px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
 
         footer {
             text-align: center;
             color: #9aa4b7;
             font-size: 11px;
-            padding: 35px 10px 15px;
+            padding: 30px 10px 10px;
         }
 
         /* RESPONSIVE */
 
-        @media(max-width: 1000px) {
+        @media(max-width: 1150px) {
+            .overview-grid,
+            .career-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
             .cards {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        @media(max-width: 700px) {
+        @media(max-width: 850px) {
             .sidebar {
-                width: 72px;
-                padding: 25px 10px;
-            }
-
-            .brand {
-                font-size: 19px;
-                text-align: center;
-                padding: 0;
-            }
-
-            .brand-text,
-            .nav-label,
-            .nav-text,
-            .sidebar-bottom span {
-                display: none;
-            }
-
-            .nav-links a {
-                justify-content: center;
-                padding: 14px 5px;
-            }
-
-            .nav-icon {
-                font-size: 20px;
-            }
-
-            .sidebar-bottom a {
-                font-size: 18px;
+                width: 210px;
             }
 
             .main {
-                margin-left: 72px;
-                width: calc(100% - 72px);
-            }
-
-            .topbar {
-                padding: 0 18px;
+                margin-left: 210px;
+                width: calc(100% - 210px);
             }
 
             .content {
-                padding: 28px 18px;
+                padding: 28px 22px;
+            }
+
+            .topbar {
+                padding: 15px 22px;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                padding: 16px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+                padding: 0 5px;
+                font-size: 17px;
+            }
+
+            .brand-text {
+                display: inline;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .nav-links a {
+                padding: 10px;
+                gap: 6px;
+                font-size: 11px;
+            }
+
+            .nav-icon {
+                width: auto;
+                font-size: 15px;
+            }
+
+            .nav-text {
+                display: inline;
+            }
+
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .topbar {
+                min-height: 65px;
+                padding: 12px 18px;
+            }
+
+            .content {
+                padding: 25px 17px;
             }
 
             .welcome h1 {
@@ -418,30 +641,34 @@
 
             .profile-banner {
                 padding: 22px;
-                flex-direction: column;
                 align-items: flex-start;
+                flex-direction: column;
             }
-        }
 
-        @media(max-width: 480px) {
+            .overview-grid,
+            .career-grid,
             .cards {
                 grid-template-columns: 1fr;
             }
 
-            .topbar {
-                height: 65px;
+            .career-card p {
+                min-height: auto;
             }
 
-            .topbar-title {
-                font-size: 12px;
+            .help-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .nav-links a {
+                font-size: 10px;
+                padding: 8px;
             }
 
             .topbar-right > span {
                 display: none;
-            }
-
-            .card {
-                min-height: 205px;
             }
         }
     </style>
@@ -485,10 +712,7 @@
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="LogoutServlet">
-                <span>↪ Logout</span>
-                <span class="nav-icon">↪</span>
-            </a>
+            <a href="LogoutServlet">↪ Logout</a>
         </div>
 
     </aside>
@@ -503,13 +727,16 @@
             </div>
 
             <div class="topbar-right">
-
                 <span>Welcome back!</span>
 
                 <div class="avatar">
-                    <c:out value="${sessionScope.studentName.substring(0,1)}"/>
+                    <c:choose>
+                        <c:when test="${not empty sessionScope.studentName}">
+                            <c:out value="${sessionScope.studentName.substring(0,1)}"/>
+                        </c:when>
+                        <c:otherwise>S</c:otherwise>
+                    </c:choose>
                 </div>
-
             </div>
 
         </header>
@@ -526,8 +753,8 @@
                     </h1>
 
                     <p>
-                        Manage your technical skills and move closer
-                        to your dream career.
+                        Build your technical skills, discover your strengths,
+                        and take the next step toward your dream career.
                     </p>
                 </div>
 
@@ -541,7 +768,6 @@
             <section class="profile-banner">
 
                 <div>
-
                     <h2>👤 Your Student Profile</h2>
 
                     <p>
@@ -558,88 +784,217 @@
                         Email:
                         <c:out value="${sessionScope.studentEmail}"/>
                     </p>
-
                 </div>
 
                 <a href="profile.jsp">View My Profile →</a>
 
             </section>
 
-            <!-- FEATURES -->
-            <section>
+            <!-- OVERVIEW -->
+            <section class="section">
 
                 <div class="section-heading">
-
                     <div>
-                        <h2>Explore Your Workspace</h2>
-                        <p>Choose what you want to work on today.</p>
+                        <h2>Your Workspace Overview</h2>
+                        <p>Everything you need to improve your career readiness.</p>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+
+                    <div class="overview-card">
+                        <div class="overview-icon purple">📚</div>
+                        <div>
+                            <h3>Skill Management</h3>
+                            <p>Organize and update your technical skills.</p>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-icon blue">🎯</div>
+                        <div>
+                            <h3>Career Analysis</h3>
+                            <p>Compare your skills with career requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="overview-card">
+                        <div class="overview-icon pink">🚀</div>
+                        <div>
+                            <h3>Career Growth</h3>
+                            <p>Identify what to learn next for your goals.</p>
+                        </div>
                     </div>
 
                 </div>
 
+            </section>
+
+            <!-- FEATURES -->
+            <section class="section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore Your Workspace</h2>
+                        <p>Choose what you want to work on today.</p>
+                    </div>
+                </div>
+
                 <div class="cards">
 
-                    <!-- MANAGE SKILLS -->
                     <div class="card">
-
-                        <div class="card-icon purple">
-                            📚
-                        </div>
-
+                        <div class="card-icon purple">📚</div>
                         <h3>Manage Your Skills</h3>
-
                         <p>
-                            Add new technical skills, view your
-                            existing skills, and update or delete
-                            your proficiency levels.
+                            Add technical skills, view your existing skills,
+                            and update or delete your proficiency levels.
                         </p>
-
-                        <a href="SkillServlet">
-                            Manage Skills →
-                        </a>
-
+                        <a href="SkillServlet">Manage Skills →</a>
                     </div>
 
-                    <!-- SKILL GAP -->
                     <div class="card">
-
-                        <div class="card-icon blue">
-                            🎯
-                        </div>
-
+                        <div class="card-icon blue">🎯</div>
                         <h3>Skill Gap Analysis</h3>
-
                         <p>
-                            Compare your current skills with the
-                            requirements of your desired career.
+                            Compare your current skills with the requirements
+                            of your desired career.
                         </p>
-
-                        <a href="skill-gap.jsp">
-                            Analyze My Skills →
-                        </a>
-
+                        <a href="skill-gap.jsp">Analyze My Skills →</a>
                     </div>
 
-                    <!-- PROFILE -->
                     <div class="card">
-
-                        <div class="card-icon pink">
-                            👤
-                        </div>
-
+                        <div class="card-icon pink">👤</div>
                         <h3>My Profile</h3>
-
                         <p>
                             View your registered student information
                             and account details.
                         </p>
-
-                        <a href="profile.jsp">
-                            View Profile →
-                        </a>
-
+                        <a href="profile.jsp">View Profile →</a>
                     </div>
 
+                </div>
+
+            </section>
+
+            <!-- CAREER EXPLORATION -->
+            <section class="section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore Career Opportunities</h2>
+                        <p>Choose a career path to discover its required skills.</p>
+                    </div>
+                </div>
+
+                <div class="career-grid">
+
+                    <div class="career-card">
+                        <div class="career-emoji">☕</div>
+                        <h3>Java Developer</h3>
+                        <p>
+                            Explore Java programming, OOP concepts,
+                            JDBC, Servlets and backend development.
+                        </p>
+                        <a href="skill-gap.jsp">Explore Career →</a>
+                    </div>
+
+                    <div class="career-card">
+                        <div class="career-emoji">🌐</div>
+                        <h3>Web Developer</h3>
+                        <p>
+                            Explore HTML, CSS, JavaScript and
+                            modern web application development.
+                        </p>
+                        <a href="skill-gap.jsp">Explore Career →</a>
+                    </div>
+
+                    <div class="career-card">
+                        <div class="career-emoji">📊</div>
+                        <h3>Data Analyst</h3>
+                        <p>
+                            Explore SQL, statistics, data analysis
+                            and data visualization.
+                        </p>
+                        <a href="skill-gap.jsp">Explore Career →</a>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- GETTING STARTED -->
+            <section class="section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>How to Get Started</h2>
+                        <p>Follow these steps to make the most of your analyzer.</p>
+                    </div>
+                </div>
+
+                <div class="steps-card">
+
+                    <div class="step">
+                        <div class="step-number">01</div>
+                        <div>
+                            <h3>Add Your Technical Skills</h3>
+                            <p>
+                                Open Manage Skills and add the technical
+                                skills you already know. Select your proficiency level.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">02</div>
+                        <div>
+                            <h3>Select Your Dream Career</h3>
+                            <p>
+                                Open Skill Gap Analysis and select the
+                                career you want to prepare for.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">03</div>
+                        <div>
+                            <h3>Review Your Analysis</h3>
+                            <p>
+                                Check your matching, improvement and
+                                missing skills in the analysis results.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">04</div>
+                        <div>
+                            <h3>Improve Your Skills</h3>
+                            <p>
+                                Use your identified skill gaps to plan
+                                your learning and update your skills as you progress.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- QUICK HELP -->
+            <section class="section">
+
+                <div class="help-card">
+                    <div>
+                        <h2>Ready to discover your skill gaps? 🚀</h2>
+                        <p>
+                            Start your career analysis and find out
+                            which skills you should focus on next.
+                        </p>
+                    </div>
+
+                    <a href="skill-gap.jsp">Start Analysis →</a>
                 </div>
 
             </section>
