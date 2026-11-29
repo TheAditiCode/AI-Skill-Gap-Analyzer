@@ -210,7 +210,7 @@ The deployed application can be accessed through the live URL. Database credenti
 
 **Project:** AI Skill Gap Analyzer
 
-**Developer:** Aditi Singh
+**Developer:** Aditi Singh,Shivani Raj
 
 **Course:** B.Tech – Computer Science and Engineering
 
