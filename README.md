@@ -187,9 +187,26 @@ https://ai-skill-gap-analyzer-t0ib.onrender.com
 The deployed application can be accessed through the live URL. Database credentials are configured through environment variables rather than being stored in the source code.
 
 ## 📸 Application Screenshots
+### 1. Home Page
+![Home Page](screenshots/home.png)
 
+### 2. Student Registration
+![Student Registration](screenshots/register.png)
 
+### 3. Student Login
+![Student Login](screenshots/login.png)
 
+### 4. Student Dashboard
+![Student Dashboard](screenshots/dashboard.png)
+
+### 5. Manage Skills
+![Manage Skills](screenshots/manage-skills.png)
+
+### 6. Skill Gap Analysis
+![Skill Gap Analysis](screenshots/skill-gap.png)
+
+### 7. Student Profile
+![Student Profile](screenshots/profile.png)
 
 ## 🔐 Security
 
